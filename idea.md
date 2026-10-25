@@ -14,6 +14,11 @@ Like building a character in video games every decision changes the language the
     - file extension
     - mascot
 
+    Script:
+    - Mojo accepts .🔥 as a file extension
+    - Go: gopher. Rust: Ferris the crab (unofficial). Java: Duke. PHP: an elephant. Lisp: an alien
+
+
 1. Syntax & Appearance: How does it look?
     - Function: 
         - fn Rust/Zig 
@@ -39,10 +44,6 @@ Like building a character in video games every decision changes the language the
         - then...end
         - Indentation Python
 
-    - First array index: 
-        - 0
-        - 1 Lua, Julia, R and MATLAB
-
     - Statement endings
         - semicolons or no
 
@@ -50,7 +51,10 @@ Like building a character in video games every decision changes the language the
         - x = 
         - let x =
         - var x =
-        - let mut x =
+
+    - Mutable by default?
+        - let mut Rust
+        - const let JS
 
     - Comments: 
         - //
@@ -62,37 +66,43 @@ Like building a character in video games every decision changes the language the
         - camelCase
 
 
+    - First array index: 
+        - 0
+        - 1 Lua, Julia, R and MATLAB
+
+        Script:
+        - Dijkstra's 1982 note "Why numbering should start at zero.
+
+
 2. Intelligence & Personality: How does it think about data?
     - Static or dynamic typing?
-        - script:
-            ```md
-            - show Blue/Red pill image
-            - static:
-                - Types are checked at compile time, so many type errors can be caught before program runs.
-                - A variable's type cannot change during execution.
-            - dynamic:
-                - Types are checked at runtime, so some type errors only appear while the program runs.
-                - A variable can refer to values of different types during execution.
-                
-                x = "hello"
-                y = "world"
-                x = 3
 
-                x + y // Runtime TypeError
+        Script:
+        - show Blue/Red pill image
+        - static:
+            - Types are checked at compile time, so many type errors can be caught before program runs.
+            - A variable's type cannot change during execution.
+        - dynamic:
+            - Types are checked at runtime, so some type errors only appear while the program runs.
+            - A variable can refer to values of different types during execution.
+            
+            x = "hello"
+            y = "world"
+            x = 3
 
-                var x string = "hello"
-                var y string = "world"
-                x = 3 // Compile-time error
-                x + y // Compile-time error
+            x + y // Runtime TypeError
 
-            - type inference + syntactic sugar
-                
-                var x int32 = 13  -> x := 13
-                let y: i32 = 42 -> let y = 42
+            var x string = "hello"
+            var y string = "world"
+            x = 3 // Compile-time error
 
-            ```
+        - type inference + syntactic sugar
+            
+            var x int32 = 13  -> x := 13
+            let y: i32 = 42 -> let y = 42
 
     - How rich should the type system be?
+        - Strings: what does len("👍") return?
         - script:
         ```
         i8, i32, i64, int8, int32, int64 
