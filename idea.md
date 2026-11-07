@@ -54,6 +54,7 @@ It's like building a character in a video game: every decision changes the langu
 - `{}`: C, Java, Go, Rust
 - `then ... end`: Lua, Ruby
 - Indentation: Python
+- Bash closes blocks with backwards words: `if ... fi`, `case ... esac`
 
 ### Statement endings
 - `;`: C, Java
@@ -82,8 +83,10 @@ It's like building a character in a video game: every decision changes the langu
 - `1`: Lua, Julia, R, MATLAB
 
 **Script:**
+- `function` = 8 keystrokes, `fn` = 2
 - Go has only `for`, no `while`
 - Dijkstra's 1982 note "Why numbering should start at zero"
+- hard things in CS: cache invalidation, naming things, and off-by-one errors
 
 
 ---
@@ -129,6 +132,7 @@ It's like building a character in a video game: every decision changes the langu
   let y: i32 = 42   ->  let y = 42
   ```
 - Strings: what does `len("👍")` return?
+- JS: `"5" - 3` → `2`, `"5" + 3` → `"53"`
 
 
 ---
@@ -153,7 +157,7 @@ It's like building a character in a video game: every decision changes the langu
 - Clickable choices
 - Persistent decisions across levels
 - Live syntax preview
-- Stat bar
+- Progress bar: shows how much of the talk is done (like an XP bar)
 - Each option card shows which real languages chose it, plus a bit of trivia
 
 ## Script
