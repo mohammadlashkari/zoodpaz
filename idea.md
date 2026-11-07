@@ -54,7 +54,6 @@ It's like building a character in a video game: every decision changes the langu
 - `{}`: C, Java, Go, Rust
 - `then ... end`: Lua, Ruby
 - Indentation: Python
-- Bash closes blocks with backwards words: `if ... fi`, `case ... esac`
 
 ### Statement endings
 - `;`: C, Java
@@ -66,7 +65,7 @@ It's like building a character in a video game: every decision changes the langu
 - `var x =`: JS, Go, C#
 
 ### Mutable by default?
-- `let` + `let mut`: Rust (immutable by default)
+- `let` + `let mut`: Rust
 - `const` + `let`: JS
 
 ### Comments
@@ -97,10 +96,9 @@ It's like building a character in a video game: every decision changes the langu
 - Static: Go, Rust, Java
 - Dynamic: Python, JS, Ruby
 
-### How rich should the type system be?
-- Numbers: `i8, i32, i64` / `int8, int32, int64`
-- Text: `char`, `String`, `str`
-- Collections: lists, sets, arrays
+### Number types
+- `i8, i32, i64`: Rust, Zig
+- `int8, int32, int64`: Go
 
 ### Conversions?
 - Explicit: Go, Rust
@@ -158,7 +156,7 @@ It's like building a character in a video game: every decision changes the langu
 - Persistent decisions across levels
 - Live syntax preview
 - Progress bar: shows how much of the talk is done (like an XP bar)
-- Each option card shows which real languages chose it, plus a bit of trivia
+- Each option card shows which real languages chose it
 
 ## Script
 - Now AI can build anything, so let's build our own programming language
@@ -169,3 +167,5 @@ Concepts not placed in a level yet:
 - Garbage collection vs manual vs ownership
 - Composition vs inheritance
 - OOP
+- Text types: `char`, `String`, `str`
+- Collections: lists, sets, arrays
