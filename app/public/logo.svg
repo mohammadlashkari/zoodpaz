@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ZoodPaz (زودپز) means pressure cooker. Gruvbox colors. -->
+  <g fill="none" stroke="#bdae93" stroke-width="2" stroke-linecap="round">
+    <path d="M24 12c-2.5-2.5 2.5-4.5 0-7"/>
+    <path d="M40 12c-2.5-2.5 2.5-4.5 0-7"/>
+  </g>
+  <!-- pressure valve -->
+  <rect x="29" y="8" width="6" height="8" rx="2" fill="#fb4934"/>
+  <rect x="30.5" y="15" width="3" height="5" fill="#d65d0e"/>
+  <!-- long handles: lid and body lock together on the right; helper handle on the left -->
+  <rect x="50" y="27.5" width="13" height="4" rx="2" fill="#a89984"/>
+  <rect x="50" y="33" width="13" height="4" rx="2" fill="#a89984"/>
+  <rect x="1" y="35" width="9" height="4" rx="2" fill="#a89984"/>
+  <!-- lid -->
+  <path d="M11 29c0-6 9-10 21-10s21 4 21 10z" fill="#fe8019"/>
+  <rect x="7" y="28" width="47" height="4.5" rx="2.25" fill="#d65d0e"/>
+  <!-- pot -->
+  <path d="M10 32.5h44v19a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="#fabd2f"/>
+  <rect x="10" y="38" width="44" height="3" fill="#d79921"/>
+  <path d="M14 45v6a3 3 0 0 0 3 3" fill="none" stroke="#fbf1c7" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -3,7 +3,7 @@
 ```
 app/
 ├── doc/                  project docs
-├── public/               static files served as-is (favicon)
+├── public/               static files served as-is (logo.svg, also the favicon)
 └── src/
     ├── main.ts           entry, mounts App
     ├── App.svelte        root component

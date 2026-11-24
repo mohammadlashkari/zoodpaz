@@ -13,7 +13,7 @@ Spec for the presentation UI. Talk content lives in `idea.md` (repo root) and `s
 
 One step on screen at a time:
 
-1. Start screen: the opener line from `idea.md` as code comments, title, PRESS START, link to the source code
+1. Start screen: the opener line from `idea.md` as code comments, logo and title, link to the source code
 2. Level intro: level number, title, question, number of decisions
 3. One step per decision in that level
 4. Repeat for every level in `levels`
@@ -91,7 +91,8 @@ The example program is a monster battle: `battle(hero, monsters)` loops over the
 - One monospace font everywhere: JetBrains Mono, bundled from `@fontsource-variable/jetbrains-mono` so it works offline. Ligatures off, so `<=` looks like `<=`.
 - Readable from the back of a room on a projector: everything is sized in `rem`, and the root font size scales with the window like a slide (about 21px at 1920×1080).
 - Small animations on pick (Svelte transitions, CSS keyframes). Confetti (`canvas-confetti`) on the final build.
-- Nothing blinks. Hints such as PRESS START and "press → to begin" are static text.
+- Nothing blinks. No instruction text such as "press start" or "press → to begin": moving on is obvious.
+- Logo: a pressure cooker (ZoodPaz, زودپز, means pressure cooker) in Gruvbox colors, `public/logo.svg`. It is also the favicon.
 - No decorative chrome: no window buttons, no XP bar graphic.
 - Tailwind for layout; Svelte `<style>` blocks for highlights and keyframes.
 

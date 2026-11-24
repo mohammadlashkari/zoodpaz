@@ -1,6 +1,8 @@
 <script lang="ts">
   import { talk } from '../data/talk'
-  import { game } from '../lib/game.svelte'
+
+  // Works under any deploy path, unlike a bare "/logo.svg"
+  const logo = `${import.meta.env.BASE_URL}logo.svg`
 </script>
 
 <div class="flex flex-1 flex-col items-center justify-center bg-bg0">
@@ -10,8 +12,10 @@
         // {line}<br />
       {/each}
     </p>
-    <h1 class="mt-10 text-[10rem] font-extrabold leading-none text-yellow">{talk.title}</h1>
-    <button type="button" class="mt-20 text-[2.5rem] text-green" onclick={() => game.next()}>▶ PRESS START</button>
+    <h1 class="mt-10 flex items-center gap-8 text-[10rem] font-extrabold leading-none text-yellow">
+      <img src={logo} alt="" class="h-[11rem]" />
+      {talk.title}
+    </h1>
     <p class="mt-16 text-2xl text-fg4">
       source:
       <a href={talk.source} target="_blank" rel="noreferrer" class="text-aqua hover:underline">
