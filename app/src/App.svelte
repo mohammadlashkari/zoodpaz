@@ -21,7 +21,10 @@
       <StartScreen />
     {:else}
       <Editor />
-      <SidePanel {step} />
+      <!-- Notes take the full width: nothing distracts from the explanation -->
+      {#if step.kind !== 'note'}
+        <SidePanel {step} />
+      {/if}
       {#if step.kind === 'intro'}
         <LevelIntro level={step.level} />
       {/if}

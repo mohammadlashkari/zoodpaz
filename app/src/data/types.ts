@@ -4,7 +4,7 @@ export type Option = {
   // Render the label as code
   code?: boolean
   // Short explanation under the label
-  note?: string
+  detail?: string
   // Real languages that made this choice
   langs: readonly string[]
 }
@@ -29,9 +29,19 @@ export type TextDecision = {
 
 export type Decision = ChoiceDecision | TextDecision
 
+// Explanation screen shown to the audience. Text lives in data/notes/<id>.md.
+export type Note = {
+  kind: 'note'
+  id: string
+}
+
+// One screen of a level
+export type LevelItem = Decision | Note
+
 export type Level = {
   id: number
   title: string
   question: string
-  decisions: readonly Decision[]
+  // Screens in the order they are shown
+  items: readonly LevelItem[]
 }

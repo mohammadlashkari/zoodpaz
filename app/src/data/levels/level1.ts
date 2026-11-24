@@ -4,7 +4,7 @@ export const level1 = {
   id: 1,
   title: 'Syntax & Appearance',
   question: 'How does it look?',
-  decisions: [
+  items: [
     {
       kind: 'choice',
       id: 'function',
@@ -37,6 +37,7 @@ export const level1 = {
         { id: 'range-fn', label: 'for i in range(n)', code: true, langs: ['Python'] },
       ],
     },
+    { kind: 'note', id: 'go-for' },
     {
       kind: 'choice',
       id: 'blocks',
@@ -61,10 +62,10 @@ export const level1 = {
       id: 'variables',
       title: 'Variables',
       options: [
-        { id: 'bare', label: 'x =', code: true, note: 'everything mutable', langs: ['Python', 'Ruby'] },
-        { id: 'let-mut', label: 'let / let mut', code: true, note: 'immutable by default', langs: ['Rust'] },
-        { id: 'const-let', label: 'const / let', code: true, note: 'mutable by default', langs: ['JS'] },
-        { id: 'val-var', label: 'val / var', code: true, note: 'pick each time', langs: ['Kotlin', 'Scala'] },
+        { id: 'bare', label: 'x =', code: true, detail: 'everything mutable', langs: ['Python', 'Ruby'] },
+        { id: 'let-mut', label: 'let / let mut', code: true, detail: 'immutable by default', langs: ['Rust'] },
+        { id: 'const-let', label: 'const / let', code: true, detail: 'mutable by default', langs: ['JS'] },
+        { id: 'val-var', label: 'val / var', code: true, detail: 'pick each time', langs: ['Kotlin', 'Scala'] },
       ],
     },
     {

@@ -1,9 +1,10 @@
 // Typed ids derived from the level data, and validation of answers against it.
 
-import { levels } from '../data/levels'
-import type { Decision, Level } from '../data/types'
+import type { levels } from '../data/levels'
+import type { Decision } from '../data/types'
+import { allDecisions } from './levels'
 
-type AnyDecision = (typeof levels)[number]['decisions'][number]
+type AnyDecision = Exclude<(typeof levels)[number]['items'][number], { kind: 'note' }>
 type AnyChoice = Extract<AnyDecision, { kind: 'choice' }>
 type AnyText = Extract<AnyDecision, { kind: 'text' }>
 
@@ -16,8 +17,7 @@ export type OptionId<D extends ChoiceId> = Extract<AnyChoice, { id: D }>['option
 // A missing key means not decided yet.
 export type Answers = { [D in ChoiceId]?: OptionId<D> } & { [D in TextId]?: string }
 
-const allLevels: readonly Level[] = levels
-const decisions = new Map<string, Decision>(allLevels.flatMap((level) => level.decisions).map((d) => [d.id, d]))
+const decisions = new Map<string, Decision>(allDecisions.map((d) => [d.id, d]))
 
 export function isValidAnswer(decisionId: string, value: unknown): value is string {
   const decision = decisions.get(decisionId)

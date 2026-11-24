@@ -1,13 +1,12 @@
 <script lang="ts">
   import confetti from 'canvas-confetti'
   import { onMount } from 'svelte'
-  import { levels } from '../data/levels'
-  import type { Decision, Level } from '../data/types'
+  import type { Decision } from '../data/types'
   import { game } from '../lib/game.svelte'
+  import { allLevels, decisionsOf } from '../lib/levels'
 
-  const allLevels: readonly Level[] = levels
   // Level 0 (name, extension, mascot) is already in the character panel
-  const sheet = allLevels.filter((level) => level.decisions.some((d) => d.kind === 'choice'))
+  const sheet = allLevels.filter((level) => decisionsOf(level).some((d) => d.kind === 'choice'))
 
   function label(decision: Decision): string | undefined {
     const answer = game.answer(decision.id)
@@ -38,7 +37,7 @@
   {#each sheet as level (level.id)}
     <h3 class="mt-4 text-base uppercase tracking-widest text-yellow">Level {level.id} · {level.title}</h3>
     <dl class="mt-1 text-lg">
-      {#each level.decisions as decision (decision.id)}
+      {#each decisionsOf(level) as decision (decision.id)}
         {@const answer = label(decision)}
         <div class="flex items-baseline gap-2">
           <dt class="text-fg4">{decision.title}</dt>

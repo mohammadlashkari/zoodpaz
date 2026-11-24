@@ -15,7 +15,7 @@
   <span class="flex min-w-0 flex-1 flex-col">
     <span class="text-[1.5rem] leading-snug {option.code ? 'text-orange' : 'font-bold text-fg'}">{option.label}</span>
     <span class="text-base text-fg4">
-      {#if option.note}<span class="text-aqua">{option.note}</span> ·
+      {#if option.detail}<span class="text-aqua">{option.detail}</span> ·
       {/if}{option.langs.join(', ')}
     </span>
   </span>

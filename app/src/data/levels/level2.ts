@@ -4,7 +4,8 @@ export const level2 = {
   id: 2,
   title: 'Intelligence & Personality',
   question: 'How does it think about data?',
-  decisions: [
+  items: [
+    { kind: 'note', id: 'typing' },
     {
       kind: 'choice',
       id: 'typing',

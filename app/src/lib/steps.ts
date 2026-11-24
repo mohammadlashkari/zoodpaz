@@ -1,22 +1,26 @@
 // Every screen of the talk, in order.
 
-import { levels } from '../data/levels'
-import type { Decision, Level } from '../data/types'
+import type { Decision, Level, Note } from '../data/types'
+import { allLevels } from './levels'
 
 export type Step =
   | { kind: 'start'; key: string }
   | { kind: 'intro'; key: string; level: Level }
   | { kind: 'decision'; key: string; level: Level; decision: Decision }
+  | { kind: 'note'; key: string; level: Level; note: Note }
   | { kind: 'final'; key: string }
-
-const allLevels: readonly Level[] = levels
 
 // Keys are stable across data changes, unlike positions, so saved progress survives edits
 export const steps: readonly Step[] = [
   { kind: 'start', key: 'start' },
   ...allLevels.flatMap((level): Step[] => [
     { kind: 'intro', key: `intro:${level.id}`, level },
-    ...level.decisions.map((decision): Step => ({ kind: 'decision', key: `decision:${decision.id}`, level, decision })),
+    ...level.items.map(
+      (item): Step =>
+        item.kind === 'note'
+          ? { kind: 'note', key: `note:${item.id}`, level, note: item }
+          : { kind: 'decision', key: `decision:${item.id}`, level, decision: item },
+    ),
   ]),
   { kind: 'final', key: 'final' },
 ]
@@ -36,6 +40,7 @@ export function stageOf(step: Step): { label: string; title: string } {
       return { label: 'FINAL BUILD', title: 'What did we become?' }
     case 'intro':
     case 'decision':
+    case 'note':
       return { label: `LEVEL ${step.level.id}`, title: step.level.title }
   }
 }

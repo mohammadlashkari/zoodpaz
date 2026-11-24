@@ -9,7 +9,7 @@ Presentation UI for ZoodPaz. Static site that runs offline. No backend.
 | Build tool | Vite 8 |
 | UI | Svelte 5 + TypeScript (plain Svelte, no SvelteKit) |
 | Styling | Tailwind CSS 4 (`@tailwindcss/vite`), Svelte `<style>` blocks for custom effects |
-| Extras | `canvas-confetti`, JetBrains Mono via `@fontsource-variable/jetbrains-mono` (bundled, works offline) |
+| Extras | `canvas-confetti`, `marked` (notes), JetBrains Mono via `@fontsource-variable/jetbrains-mono` (bundled, works offline) |
 
 ## Commands
 

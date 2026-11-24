@@ -3,16 +3,20 @@
 ```
 app/
 ├── doc/                  project docs
-├── public/               static files served as-is (logo.svg, also the favicon)
+├── public/               static files served as-is (logo.svg, also the favicon; notes/ pictures)
 └── src/
     ├── main.ts           entry, mounts App
     ├── App.svelte        root component
     ├── app.css           Tailwind import and theme
     ├── data/             talk content, no logic
-    │   ├── types.ts      Level, Decision, Option types
-    │   └── levels/       one file per level, index.ts lists them in order
+    │   ├── types.ts      Level, Decision, Note, Option types
+    │   ├── talk.ts       start screen text and source link
+    │   ├── levels/       one file per level, index.ts lists them in order
+    │   └── notes/        one markdown file per note
     ├── lib/              logic, no UI
     │   ├── answers.ts        typed ids from the data, answer validation
+    │   ├── levels.ts         levels in generic shape, decisions per level
+    │   ├── notes.ts          note markdown → HTML
     │   ├── steps.ts          step list built from the levels
     │   ├── game.svelte.ts    current step and answers
     │   ├── storage.ts        localStorage read/write

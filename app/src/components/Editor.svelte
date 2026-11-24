@@ -2,20 +2,33 @@
   import { game } from '../lib/game.svelte'
   import { preview } from '../lib/preview'
   import CodePreview from './CodePreview.svelte'
+  import EditorTab from './EditorTab.svelte'
+  import NoteView from './NoteView.svelte'
 
+  const step = $derived(game.current)
   const lines = $derived(preview(game.answers))
   // The decision on screen: its part of the program gets highlighted
-  const active = $derived(game.current.kind === 'decision' ? game.current.decision.id : undefined)
+  const active = $derived(step.kind === 'decision' ? step.decision.id : undefined)
+  // A note opens as a second tab next to the program
+  const note = $derived(step.kind === 'note' ? step.note : undefined)
 </script>
 
 <section class="flex min-w-0 flex-1 flex-col bg-bg0">
   <div class="flex h-11 shrink-0 bg-bg0h">
-    <div class="flex items-center gap-2 border-t-2 border-yellow bg-bg0 px-5 text-lg text-fg">
-      <span>{game.answers.mascot || '📄'}</span>
-      <span>{game.fileName}</span>
-    </div>
+    <EditorTab name={game.fileName} active={!note}>
+      {#snippet icon()}<span>{game.answers.mascot || '📄'}</span>{/snippet}
+    </EditorTab>
+    {#if note}
+      <EditorTab name="{note.id}.md" active>
+        {#snippet icon()}<span class="font-bold text-blue">M↓</span>{/snippet}
+      </EditorTab>
+    {/if}
   </div>
   <div class="min-h-0 flex-1 overflow-hidden">
-    <CodePreview {lines} {active} />
+    {#if note}
+      <NoteView id={note.id} />
+    {:else}
+      <CodePreview {lines} {active} />
+    {/if}
   </div>
 </section>

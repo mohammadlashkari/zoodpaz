@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <!-- Placeholder picture for the typing note: two pills, Gruvbox colors -->
+  <g transform="rotate(-20 60 50)">
+    <rect x="20" y="32" width="80" height="36" rx="18" fill="#fb4934"/>
+    <rect x="20" y="32" width="40" height="36" rx="18" fill="#cc241d"/>
+    <rect x="44" y="32" width="16" height="36" fill="#cc241d"/>
+    <path d="M32 42h20" stroke="#fbf1c7" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(20 180 50)">
+    <rect x="140" y="32" width="80" height="36" rx="18" fill="#83a598"/>
+    <rect x="140" y="32" width="40" height="36" rx="18" fill="#458588"/>
+    <rect x="164" y="32" width="16" height="36" fill="#458588"/>
+    <path d="M152 42h20" stroke="#fbf1c7" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -15,7 +15,7 @@ One step on screen at a time:
 
 1. Start screen: the opener line from `idea.md` as code comments, logo and title, link to the source code
 2. Level intro: level number, title, question, number of decisions
-3. One step per decision in that level
+3. One step per item in that level, in order: decisions and notes
 4. Repeat for every level in `levels`
 5. Final build: the finished language
 
@@ -41,6 +41,7 @@ The screen looks like a code editor window:
 ```
 
 - Level intros cover the editor and side panel with a dimmed overlay.
+- Notes open as a second editor tab (`<id>.md`) next to `battle.zd` and take the full width: no side panel.
 - The start screen replaces the editor and side panel.
 
 ## Elements
@@ -48,12 +49,13 @@ The screen looks like a code editor window:
 - **Title bar:** file name and language name, reset button. No window buttons.
 - **File tab:** `battle.<extension>` with the mascot as the file icon; `untitled` until the extension is set.
 - **Status bar:** level label, level title, progress as a percentage, back and next buttons (disabled at the ends).
-- **Choice decision:** title plus option cards. A card shows its number key, the label (orange when `code` is set), the `note` if any, and the languages that chose it. One pick per decision; the picked card is highlighted.
+- **Choice decision:** title plus option cards. A card shows its number key, the label (orange when `code` is set), the `detail` if any, and the languages that chose it. One pick per decision; the picked card is highlighted.
 - **Text decision** (Level 0): a large input for name and file extension, no helper text. The extension input shows the `.` prefix before the text and strips leading dots and spaces, so `.zp` and `zp` both mean `zp`.
 - **Mascot:** a grid of 12 emoji (`suggestions` in the data), and only those. Number keys pick the first 9.
 - **Character panel:** name, extension, and mascot from Level 0, on every step after the start screen.
 - **Live preview:** the example program (see Preview), with line numbers. No cursor.
 - **Final build:** the full program, a character sheet of every choice per level, confetti.
+- **Note:** an explanation screen for the audience (see Notes).
 
 ## Controls
 
@@ -73,6 +75,16 @@ The screen looks like a code editor window:
 - Going back and changing a choice updates the preview.
 - No stat bars. No sound.
 - One decision per screen.
+
+## Notes
+
+Some topics need more explanation than an option card. A note is its own step: the clicker reaches it like any screen, and it counts in the percentage.
+
+- Placed in a level's `items` list as `{ kind: 'note', id: 'typing' }`; its position decides whether it comes before or after a vote.
+- Text in `src/data/notes/<id>.md`, markdown: headings, paragraphs, lists, code blocks, images. Rendered with `marked`, bundled at build time, styled in Gruvbox.
+- Pictures in `public/notes/`, referenced as `notes/pills.svg`. A picture alone on its line floats right and the text wraps beside it.
+- Speaker-only notes stay in `idea.md` and are not shown.
+- The current notes (`go-for`, `typing`) are placeholders.
 
 ## Preview
 
@@ -100,12 +112,14 @@ The example program is a monster battle: `battle(hero, monsters)` loops over the
 
 - **Typed ids:** level files are `as const satisfies Level`. `src/lib/answers.ts` derives `DecisionId`, `OptionId<D>` and `Answers` from them, so a misspelled decision or option id in the logic is a compile error. Lookup tables use `satisfies Record<OptionId<…>, …>`, and switches over answers are exhaustive, so a new option without handling fails `make check`.
 - **Answers:** `src/lib/answers.ts`. Id types, `isValidAnswer`, `sanitize` for saved data.
-- **Steps:** `src/lib/steps.ts`. The step list (start, level intros, decisions, final) built from `levels`, each with a stable key.
+- **Levels:** `src/lib/levels.ts`. Levels in their generic shape, `decisionsOf(level)`, `allDecisions`.
+- **Steps:** `src/lib/steps.ts`. The step list (start, level intros, decisions, notes, final) built from `levels`, each with a stable key.
+- **Notes:** `src/lib/notes.ts`. Loads `data/notes/*.md` and renders it to HTML.
 - **State:** `src/lib/game.svelte.ts`. Current step and answers, next/back, reset. `pick()` is the only way an answer changes and rejects values the data does not allow, so phone voting can call it later.
 - **Storage:** `src/lib/storage.ts`. localStorage read and write; never throws.
 - **Keyboard:** `src/lib/keyboard.ts`. Maps keys to next, back, pick N.
 - **Preview:** `src/lib/preview/`. `tokens.ts` (token and line types, helpers), `syntax.ts` (spelling of blocks, declarations, types, endings per answer), `battle.ts` (the example program). Each token is tagged with the decisions that shape it; `CodePreview` colors and highlights them. The language is invented, so no existing highlighter knows it.
-- **Components** in `src/components/`: `TitleBar`, `StatusBar`, `StartScreen`, `LevelIntro`, `Editor`, `CodePreview`, `SidePanel`, `CharacterPanel`, `DecisionStep`, `OptionCard`, `TextField`, `MascotPicker`, `FinalBuild`. `App.svelte` only lays them out.
+- **Components** in `src/components/`: `TitleBar`, `StatusBar`, `StartScreen`, `LevelIntro`, `Editor`, `EditorTab`, `CodePreview`, `NoteView`, `SidePanel`, `CharacterPanel`, `DecisionStep`, `OptionCard`, `TextField`, `MascotPicker`, `FinalBuild`. `App.svelte` only lays them out.
 - Imports go one way: `components` → `lib` → `data`.
 
 ## Open Questions

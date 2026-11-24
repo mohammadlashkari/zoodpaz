@@ -4,7 +4,7 @@ export const level0 = {
   id: 0,
   title: 'Character',
   question: 'Who are we?',
-  decisions: [
+  items: [
     { kind: 'text', id: 'name', title: 'Name' },
     { kind: 'text', id: 'extension', title: 'File extension', prefix: '.' },
     {
