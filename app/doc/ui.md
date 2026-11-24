@@ -13,89 +13,105 @@ Spec for the presentation UI. Talk content lives in `idea.md` (repo root) and `s
 
 One step on screen at a time:
 
-1. Level intro: level number, title, question
-2. One step per decision in that level
-3. Repeat for every level in `levels`
-4. Final build: the finished language
+1. Start screen: the opener line from `idea.md` as code comments, title, PRESS START, link to the source code
+2. Level intro: level number, title, question, number of decisions
+3. One step per decision in that level
+4. Repeat for every level in `levels`
+5. Final build: the finished language
 
-Level 3 and Final Build have no data yet.
+Level 3 has no data yet. It is added later, once its content is decided.
 
 ## Layout
 
+The screen looks like a code editor window:
+
 ```
-┌───────────────────────────────────────────────────────┐
-│ LEVEL 1 · Syntax & Appearance     [██████░░░░░░] 45%  │  progress bar
-├───────────────────────────────┬───────────────────────┤
-│ Function                      │ <name> <ext> <mascot> │  character panel
-│                               ├───────────────────────┤
-│ [ fn ]     [ func ]  [ ... ]  │ <code preview>        │  live preview
-│ Rust, Zig  Go, Swift          │                       │
-├───────────────────────────────┴───────────────────────┤
-│ ← back                                       next →   │
-└───────────────────────────────────────────────────────┘
+┌                  battle.zd — Zoodle                 reset ┐  title bar
+├ 🐙 battle.zd ──────────────────────┬──────────────────────┤  file tab
+│  1  // hit every monster in the room│ 🐙 Zoodle  .zd       │  character panel
+│  2  fn battle(hero, monsters) {    ├──────────────────────┤
+│  3 ▌    let crit_bonus = 1.5;      │ LEVEL 1 · 3/9        │  decision
+│  4      for i in 0..len(monsters) {│ Loops                │
+│  …                                 │ [1] for (i = 0; …)   │  option cards
+│     code preview                   │ [2] for i in 0..n  ✓ │
+│                                    │                      │
+├────────────────────────────────────┴──────────────────────┤
+│ LEVEL 1  Syntax & Appearance        42%  ‹ back   next ›  │  status bar
+└───────────────────────────────────────────────────────────┘
 ```
+
+- Level intros cover the editor and side panel with a dimmed overlay.
+- The start screen replaces the editor and side panel.
 
 ## Elements
 
-- **Progress bar:** percent of steps done, fills up like an XP bar.
-- **Level header:** `Level N · Title`.
-- **Choice decision:** title plus option cards. A card shows the label (monospace when `code` is set) and the languages that chose it. One pick per decision; the picked card is highlighted.
-- **Text decision** (Level 0): an input field for name, file extension, mascot.
-- **Character panel:** shows name, extension, and mascot from Level 0 on every later step.
-- **Live preview:** a small example program written in the language so far. Re-renders on every choice.
-- **Final build:** all choices as a character sheet, the full example program, confetti.
+- **Title bar:** file name and language name, reset button. No window buttons.
+- **File tab:** `battle.<extension>` with the mascot as the file icon; `untitled` until the extension is set.
+- **Status bar:** level label, level title, progress as a percentage, back and next buttons (disabled at the ends).
+- **Choice decision:** title plus option cards. A card shows its number key, the label (orange when `code` is set), the `note` if any, and the languages that chose it. One pick per decision; the picked card is highlighted.
+- **Text decision** (Level 0): a large input for name and file extension, no helper text. The extension input shows the `.` prefix before the text and strips leading dots and spaces, so `.zp` and `zp` both mean `zp`.
+- **Mascot:** a grid of 12 emoji (`suggestions` in the data), and only those. Number keys pick the first 9.
+- **Character panel:** name, extension, and mascot from Level 0, on every step after the start screen.
+- **Live preview:** the example program (see Preview), with line numbers. No cursor.
+- **Final build:** the full program, a character sheet of every choice per level, confetti.
 
 ## Controls
 
-- Mouse: click an option, back and next buttons.
+- Mouse: click an option; back and next in the status bar.
 - Keyboard (presentation clickers send arrow and Page keys):
-  - `→`, `PageDown`, `Space`: next
+  - `→`, `PageDown`, `Space`, `Enter`: next
   - `←`, `PageUp`: back
-  - `1`–`9`: pick option N
-  - Shortcuts are off while typing in an input.
+  - `1`–`9`: pick option N (or mascot N)
+  - While typing in an input, only `Enter` / `PageDown` (next), `PageUp` (back) and `Esc` (leave the input) work.
+- Name and extension inputs take focus on their step, so the presenter can type right away.
 - Reset button for rehearsals, with a confirm.
 
 ## Behavior
 
 - Choices and the current step are saved to localStorage. A page refresh loses nothing.
+- On load, saved answers are checked against the current data, and anything no longer valid (a removed decision or option) is dropped. The step is saved by key (`decision:loops`), not position, so it survives data edits.
 - Going back and changing a choice updates the preview.
-- No stat bars.
+- No stat bars. No sound.
+- One decision per screen.
+
+## Preview
+
+The example program is a monster battle: `battle(hero, monsters)` loops over the monsters, applies a crit bonus (a float times an int, so conversions show) and lowers their hp. Every decision changes something visible in it.
+
+- **Grows line by line.** A line appears once the decision that introduces it is voted (function → header, if → the two ifs, loops → the loop and `damage`, variables → `crit_bonus`, comments → the comment). Until then the editor is empty or partial.
+- **Plain form for undecided parts.** Inside a visible line, parts that depend on undecided decisions are left out: no block markers, no semicolons, no declaration keyword, no types.
+- **Highlights, git-gutter style.** On a decision step, lines that decision added get a green gutter bar and a fading green background. Tokens it shapes get a yellow highlight and the line a blue gutter bar, before and after the vote, so the audience sees what they are voting on.
+- **Fits the screen.** The code font shrinks so the longest line fits.
+- Odd combinations (indentation blocks with a C-style `for`, C-style function with dynamic typing) render as they are. That is part of the fun.
 
 ## Look
 
-- Game character-creator feel.
-- Readable from the back of a room on a projector: large text, high contrast.
-- Pixel font (e.g. Press Start 2P) for headings, stored in `public/fonts/` so it works offline. Monospace for code.
-- Small animations on pick (Svelte transitions). Confetti (`canvas-confetti`) on the final build.
-- Tailwind for layout; Svelte `<style>` blocks for glows and keyframes.
+- Programming style: a code editor window with a character-creator flow inside it.
+- Gruvbox dark colors (theme in `src/app.css`). No neon purple.
+- One monospace font everywhere: JetBrains Mono, bundled from `@fontsource-variable/jetbrains-mono` so it works offline. Ligatures off, so `<=` looks like `<=`.
+- Readable from the back of a room on a projector: everything is sized in `rem`, and the root font size scales with the window like a slide (about 21px at 1920×1080).
+- Small animations on pick (Svelte transitions, CSS keyframes). Confetti (`canvas-confetti`) on the final build.
+- Nothing blinks. Hints such as PRESS START and "press → to begin" are static text.
+- No decorative chrome: no window buttons, no XP bar graphic.
+- Tailwind for layout; Svelte `<style>` blocks for highlights and keyframes.
 
 ## Code
 
-- **State:** `src/lib/game.svelte.ts`. Current step, answers as `Record<decisionId, optionId | string>`, saved to localStorage, reset. Keep "pick an option" in one function so phone voting can call it later.
-- **Preview:** `src/lib/preview.ts`. Turns answers into tokens (keyword, name, number, string, comment, punctuation). A small custom highlighter renders them; the language is invented, so no existing highlighter knows it.
-- **Components** in `src/components/`: `ProgressBar`, `LevelIntro`, `DecisionStep`, `OptionCard`, `CharacterPanel`, `CodePreview`, `FinalBuild`.
+- **Typed ids:** level files are `as const satisfies Level`. `src/lib/answers.ts` derives `DecisionId`, `OptionId<D>` and `Answers` from them, so a misspelled decision or option id in the logic is a compile error. Lookup tables use `satisfies Record<OptionId<…>, …>`, and switches over answers are exhaustive, so a new option without handling fails `make check`.
+- **Answers:** `src/lib/answers.ts`. Id types, `isValidAnswer`, `sanitize` for saved data.
+- **Steps:** `src/lib/steps.ts`. The step list (start, level intros, decisions, final) built from `levels`, each with a stable key.
+- **State:** `src/lib/game.svelte.ts`. Current step and answers, next/back, reset. `pick()` is the only way an answer changes and rejects values the data does not allow, so phone voting can call it later.
+- **Storage:** `src/lib/storage.ts`. localStorage read and write; never throws.
+- **Keyboard:** `src/lib/keyboard.ts`. Maps keys to next, back, pick N.
+- **Preview:** `src/lib/preview/`. `tokens.ts` (token and line types, helpers), `syntax.ts` (spelling of blocks, declarations, types, endings per answer), `battle.ts` (the example program). Each token is tagged with the decisions that shape it; `CodePreview` colors and highlights them. The language is invented, so no existing highlighter knows it.
+- **Components** in `src/components/`: `TitleBar`, `StatusBar`, `StartScreen`, `LevelIntro`, `Editor`, `CodePreview`, `SidePanel`, `CharacterPanel`, `DecisionStep`, `OptionCard`, `TextField`, `MascotPicker`, `FinalBuild`. `App.svelte` only lays them out.
 - Imports go one way: `components` → `lib` → `data`.
-
-## Build Order
-
-1. Game state and the step list
-2. `DecisionStep`, `OptionCard`, navigation, keyboard
-3. `ProgressBar`, `LevelIntro`
-4. Level 0 inputs, `CharacterPanel`
-5. `preview.ts`, `CodePreview`
-6. `FinalBuild`, confetti
-7. Look: font, colors, animations
 
 ## Open Questions
 
 Ask the user before deciding:
 
-- Which example program the preview shows (one idea: a small game-themed function like `attack(hero, monster)`)
-- How undecided choices appear in the preview
-- Colors and theme; mascot visuals (emoji, image, drawing)
-- A start screen before Level 0? (`idea.md` opener: "Now AI can build anything, so let's build our own programming language")
-- Level 3 and Final Build content
-- Sound effects
+- Level 3 content (topics in `idea.md`)
 
 ## Working Rules
 

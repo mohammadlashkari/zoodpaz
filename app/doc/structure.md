@@ -3,7 +3,7 @@
 ```
 app/
 ├── doc/                  project docs
-├── public/               static files served as-is (favicon, fonts, sounds)
+├── public/               static files served as-is (favicon)
 └── src/
     ├── main.ts           entry, mounts App
     ├── App.svelte        root component
@@ -11,10 +11,17 @@ app/
     ├── data/             talk content, no logic
     │   ├── types.ts      Level, Decision, Option types
     │   └── levels/       one file per level, index.ts lists them in order
-    ├── lib/              logic, no UI (planned)
-    │   ├── game.svelte.ts    choices state, saved to localStorage
-    │   └── preview.ts        choices → code preview
-    └── components/       Svelte UI components (planned)
+    ├── lib/              logic, no UI
+    │   ├── answers.ts        typed ids from the data, answer validation
+    │   ├── steps.ts          step list built from the levels
+    │   ├── game.svelte.ts    current step and answers
+    │   ├── storage.ts        localStorage read/write
+    │   ├── keyboard.ts       keys → next, back, pick
+    │   └── preview/          answers → example program as tokens
+    │       ├── tokens.ts         token and line types, helpers
+    │       ├── syntax.ts         spelling that depends on answers
+    │       └── battle.ts         the example program
+    └── components/       Svelte UI components
 ```
 
 ## Rules

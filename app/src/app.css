@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+/* Gruvbox dark. `static` keeps every variable so component <style> blocks can use them. */
+@theme static {
+  --color-*: initial;
+  --color-bg0h: #1d2021;
+  --color-bg0: #282828;
+  --color-bg1: #3c3836;
+  --color-bg2: #504945;
+  --color-bg3: #665c54;
+  --color-bg4: #7c6f64;
+  --color-fg: #ebdbb2;
+  --color-fg2: #d5c4a1;
+  --color-fg3: #bdae93;
+  --color-fg4: #a89984;
+  --color-gray: #928374;
+  --color-red: #fb4934;
+  --color-green: #b8bb26;
+  --color-yellow: #fabd2f;
+  --color-blue: #83a598;
+  --color-purple: #d3869b;
+  --color-aqua: #8ec07c;
+  --color-orange: #fe8019;
+
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  /* Scale everything with the screen, like a slide: ~21px on a 1920×1080 projector */
+  font-size: min(1.1vw, 1.95vh);
+  font-family: var(--font-mono);
+  /* No ligatures: the talk is about syntax, so `<=` must look like `<=` */
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  background: var(--color-bg0h);
+  color: var(--color-fg);
+  scrollbar-color: var(--color-bg2) transparent;
+}

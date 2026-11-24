@@ -1,6 +1,6 @@
 import type { Level } from '../types'
 
-export const level1: Level = {
+export const level1 = {
   id: 1,
   title: 'Syntax & Appearance',
   question: 'How does it look?',
@@ -59,20 +59,12 @@ export const level1: Level = {
     {
       kind: 'choice',
       id: 'variables',
-      title: 'Variable declarations',
+      title: 'Variables',
       options: [
-        { id: 'bare', label: 'x =', code: true, langs: ['Python', 'Ruby'] },
-        { id: 'let', label: 'let x =', code: true, langs: ['JS', 'Rust', 'Swift'] },
-        { id: 'var', label: 'var x =', code: true, langs: ['JS', 'Go', 'C#'] },
-      ],
-    },
-    {
-      kind: 'choice',
-      id: 'mutability',
-      title: 'Mutable by default?',
-      options: [
-        { id: 'let-mut', label: 'let + let mut', code: true, langs: ['Rust'] },
-        { id: 'const-let', label: 'const + let', code: true, langs: ['JS'] },
+        { id: 'bare', label: 'x =', code: true, note: 'everything mutable', langs: ['Python', 'Ruby'] },
+        { id: 'let-mut', label: 'let / let mut', code: true, note: 'immutable by default', langs: ['Rust'] },
+        { id: 'const-let', label: 'const / let', code: true, note: 'mutable by default', langs: ['JS'] },
+        { id: 'val-var', label: 'val / var', code: true, note: 'pick each time', langs: ['Kotlin', 'Scala'] },
       ],
     },
     {
@@ -104,4 +96,4 @@ export const level1: Level = {
       ],
     },
   ],
-}
+} as const satisfies Level

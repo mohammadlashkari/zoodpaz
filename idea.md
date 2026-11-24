@@ -59,14 +59,11 @@ It's like building a character in a video game: every decision changes the langu
 - `;`: C, Java
 - No semicolons: Python, Go, Kotlin
 
-### Variable declarations
-- `x =`: Python, Ruby
-- `let x =`: JS, Rust, Swift
-- `var x =`: JS, Go, C#
-
-### Mutable by default?
-- `let` + `let mut`: Rust
-- `const` + `let`: JS
+### Variables
+- `x =`: Python, Ruby (everything mutable)
+- `let` / `let mut`: Rust (immutable by default)
+- `const` / `let`: JS (mutable by default)
+- `val` / `var`: Kotlin, Scala (pick each time)
 
 ### Comments
 - `//`: C, Java, JS, Go, Rust
@@ -99,6 +96,8 @@ It's like building a character in a video game: every decision changes the langu
 ### Number types
 - `i8, i32, i64`: Rust, Zig
 - `int8, int32, int64`: Go
+- `int`, `float`: Python, Ruby
+- `number`: JS, Lua
 
 ### Conversions?
 - Explicit: Go, Rust
@@ -131,6 +130,8 @@ It's like building a character in a video game: every decision changes the langu
   ```
 - Strings: what does `len("👍")` return?
 - JS: `"5" - 3` → `2`, `"5" + 3` → `"53"`
+- `0.1 + 0.2 == 0.3` is false (IEEE 754 floats)
+- JS: every number is a float; integers exact only up to 2^53
 
 
 ---
@@ -155,12 +156,15 @@ It's like building a character in a video game: every decision changes the langu
 - Clickable choices
 - Persistent decisions across levels
 - Live syntax preview
-- Progress bar: shows how much of the talk is done (like an XP bar)
+- Progress: percentage of the talk done
 - Each option card shows which real languages chose it
 
 ## Script
 - Now AI can build anything, so let's build our own programming language
 - Every decision js made, make opposite
+
+- Learning new languages make you a better programmer in your main language
+- Continue ZoodPaz series and contribute
 
 ## Parking Lot
 Concepts not placed in a level yet:

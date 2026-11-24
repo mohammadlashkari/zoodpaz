@@ -1,6 +1,6 @@
 import type { Level } from '../types'
 
-export const level2: Level = {
+export const level2 = {
   id: 2,
   title: 'Intelligence & Personality',
   question: 'How does it think about data?',
@@ -21,6 +21,8 @@ export const level2: Level = {
       options: [
         { id: 'i32', label: 'i8, i32, i64', code: true, langs: ['Rust', 'Zig'] },
         { id: 'int32', label: 'int8, int32, int64', code: true, langs: ['Go'] },
+        { id: 'int-float', label: 'int, float', code: true, langs: ['Python', 'Ruby'] },
+        { id: 'number', label: 'number', code: true, langs: ['JS', 'Lua'] },
       ],
     },
     {
@@ -33,4 +35,4 @@ export const level2: Level = {
       ],
     },
   ],
-}
+} as const satisfies Level
