@@ -60,7 +60,10 @@
   .note :global(pre) {
     /* Sits beside a floated picture instead of running under it */
     display: flow-root;
-    padding: 1.25rem 1.75rem;
+    /* As wide as the code, so blocks beside and below a picture look alike */
+    width: fit-content;
+    max-width: 100%;
+    padding: 1.25rem 3rem 1.25rem 1.75rem;
     border-left: 0.3rem solid var(--color-bg3);
     background: var(--color-bg0h);
     font-size: 1.3rem;
