@@ -6,7 +6,7 @@
 </script>
 
 <footer class="flex h-11 shrink-0 items-center bg-bg1 text-lg text-fg3">
-  <span class="flex h-full items-center bg-yellow px-5 font-bold text-bg0">{stage.label}</span>
+  <span class="flex h-full items-center bg-yellow px-5 font-bold uppercase text-bg0">{stage.label}</span>
   <span class="px-5">{stage.title}</span>
 
   <span class="ml-auto px-5 tabular-nums text-fg">{Math.round(game.progress * 100)}%</span>

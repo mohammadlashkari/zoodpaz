@@ -1,17 +1,13 @@
 <script lang="ts">
   import { flip } from 'svelte/animate'
   import { fade, fly } from 'svelte/transition'
-  import type { Line } from '../lib/preview'
+  import { INDENT, lineWidth, shapes, type Line } from '../lib/preview'
 
   // active: the decision on screen. Its lines and tokens get highlighted, git-gutter style.
   let { lines, active }: { lines: Line[]; active?: string } = $props()
 
-  const shapedBy = (by: string[]) => active !== undefined && by.includes(active)
-
   // Widest line in characters, so the font can shrink to fit it. At least 40, so short programs stay at full size.
-  const columns = $derived(
-    Math.max(40, ...lines.map((line) => line.indent * 4 + line.tokens.reduce((n, t) => n + [...t.text].length, 0))),
-  )
+  const columns = $derived(Math.max(40, ...lines.map(lineWidth)))
 </script>
 
 <div class="fit">
@@ -27,11 +23,11 @@
         <span
           class="mark"
           class:added={line.by === active}
-          class:changed={line.by !== active && line.tokens.some((t) => shapedBy(t.by))}
+          class:changed={line.by !== active && line.tokens.some((t) => shapes(t, active))}
         ></span>
-        <span class="text" class:flash={line.by === active} style:padding-left="{line.indent * 4}ch">
+        <span class="text" class:flash={line.by === active} style:padding-left="{line.indent * INDENT}ch">
           {#each line.tokens as t, i (`${i}:${t.text}`)}
-            <span class="t-{t.kind}" class:hl={line.by !== active && shapedBy(t.by)}>{t.text}</span>
+            <span class="t-{t.kind}" class:hl={line.by !== active && shapes(t, active)}>{t.text}</span>
           {/each}
         </span>
       </div>

@@ -1,2 +1,2 @@
 export { battle as preview } from './battle'
-export type { Line } from './tokens'
+export { INDENT, lineWidth, shapes, type Line } from './tokens'

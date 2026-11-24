@@ -1,6 +1,6 @@
 // The talk's state: which step is on screen and what the room decided.
 
-import { isValidAnswer, sanitize, type Answers } from './answers'
+import { isValidAnswer, normalize, sanitize, type Answers } from './answers'
 import { load, save } from './storage'
 import { stepIndex, steps, type Step } from './steps'
 
@@ -46,8 +46,9 @@ class Game {
   }
 
   // The only way an answer changes, so another input (e.g. phone voting) can call it later.
-  // An empty value clears the answer; a value the data does not allow is ignored.
-  pick(decisionId: string, value: string) {
+  // Text is cleaned first; an empty value clears the answer; a value the data does not allow is ignored.
+  pick(decisionId: string, raw: string) {
+    const value = normalize(decisionId, raw)
     const answers = this.answers as Record<string, string>
     if (value === '') delete answers[decisionId]
     else if (isValidAnswer(decisionId, value)) answers[decisionId] = value

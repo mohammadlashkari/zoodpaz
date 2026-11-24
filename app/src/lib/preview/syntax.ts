@@ -4,8 +4,8 @@
 import type { Answers, DecisionId, OptionId } from '../answers'
 import { space, tok, type Line, type Token } from './tokens'
 
-export type NumberKind = 'int' | 'float'
-export type Block = 'function' | 'if' | 'for'
+type NumberKind = 'int' | 'float'
+type Block = 'function' | 'if' | 'for'
 
 const COMMENT_PREFIX = {
   slashes: '//',
@@ -78,7 +78,7 @@ export function syntax(a: Answers) {
   function end(): Token[] {
     switch (a.endings) {
       case undefined:
-      case 'none':
+      case 'no-semi':
         return []
       case 'semicolon':
         return [tok(';', 'punct', 'endings')]

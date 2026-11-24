@@ -15,7 +15,7 @@ export const level1 = {
         { id: 'function', label: 'function', code: true, langs: ['JS', 'Lua', 'PHP'] },
         { id: 'def', label: 'def', code: true, langs: ['Python', 'Ruby'] },
         { id: 'fun', label: 'fun', code: true, langs: ['Kotlin'] },
-        { id: 'none', label: 'int add()', code: true, langs: ['C'] },
+        { id: 'c-style', label: 'int add()', code: true, langs: ['C'] },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const level1 = {
       title: 'Statement endings',
       options: [
         { id: 'semicolon', label: ';', code: true, langs: ['C', 'Java'] },
-        { id: 'none', label: 'No semicolons', langs: ['Python', 'Go', 'Kotlin'] },
+        { id: 'no-semi', label: 'No semicolons', langs: ['Python', 'Go', 'Kotlin'] },
       ],
     },
     {

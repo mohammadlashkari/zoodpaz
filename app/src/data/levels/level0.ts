@@ -6,7 +6,7 @@ export const level0 = {
   question: 'Who are we?',
   items: [
     { kind: 'text', id: 'name', title: 'Name' },
-    { kind: 'text', id: 'extension', title: 'File extension', prefix: '.' },
+    { kind: 'text', id: 'extension', title: 'File extension', prefix: '.', maxLength: 10 },
     {
       kind: 'text',
       id: 'mascot',

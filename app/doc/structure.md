@@ -10,7 +10,7 @@ app/
     ├── app.css           Tailwind import and theme
     ├── data/             talk content, no logic
     │   ├── types.ts      Level, Decision, Note, Option types
-    │   ├── talk.ts       start screen text and source link
+    │   ├── talk.ts       start and final screen text, source link
     │   ├── levels/       one file per level, index.ts lists them in order
     │   └── notes/        one markdown file per note
     ├── lib/              logic, no UI

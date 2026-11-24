@@ -16,7 +16,7 @@ const len = () => call('len', [tok('monsters', 'name')])
 
 function header(s: Syntax, fn: OptionId<'function'>): Token[] {
   const name = tok('battle', 'function', 'function')
-  if (fn !== 'none') {
+  if (fn !== 'c-style') {
     return [
       tok(fn, 'keyword', 'function'),
       space,

@@ -50,7 +50,7 @@ The screen looks like a code editor window:
 - **File tab:** `battle.<extension>` with the mascot as the file icon; `untitled` until the extension is set.
 - **Status bar:** level label, level title, progress as a percentage, back and next buttons (disabled at the ends).
 - **Choice decision:** title plus option cards. A card shows its number key, the label (orange when `code` is set), the `detail` if any, and the languages that chose it. One pick per decision; the picked card is highlighted.
-- **Text decision** (Level 0): a large input for name and file extension, no helper text. The extension input shows the `.` prefix before the text and strips leading dots and spaces, so `.zp` and `zp` both mean `zp`.
+- **Text decision** (Level 0): a large input for name and file extension, no helper text. The extension input shows the `.` prefix before the text and strips leading dots and spaces, so `.zp` and `zp` both mean `zp`. Length limit from `maxLength` in the data (default 20).
 - **Mascot:** a grid of 12 emoji (`suggestions` in the data), and only those. Number keys pick the first 9.
 - **Character panel:** name, extension, and mascot from Level 0, on every step after the start screen.
 - **Live preview:** the example program (see Preview), with line numbers. No cursor.
@@ -82,7 +82,7 @@ Some topics need more explanation than an option card. A note is its own step: t
 
 - Placed in a level's `items` list as `{ kind: 'note', id: 'typing' }`; its position decides whether it comes before or after a vote.
 - Text in `src/data/notes/<id>.md`, markdown: headings, paragraphs, lists, code blocks, images. Rendered with `marked`, bundled at build time, styled in Gruvbox.
-- Pictures in `public/notes/`, referenced as `notes/pills.svg`. A picture alone on its line floats right and the text wraps beside it.
+- Pictures in `public/notes/`, referenced as `notes/pills.svg` (resolved against the app's base path). A picture alone on its line floats right and the text wraps beside it.
 - Speaker-only notes stay in `idea.md` and are not shown.
 - The current notes (`go-for`, `typing`) are placeholders.
 
@@ -111,14 +111,14 @@ The example program is a monster battle: `battle(hero, monsters)` loops over the
 ## Code
 
 - **Typed ids:** level files are `as const satisfies Level`. `src/lib/answers.ts` derives `DecisionId`, `OptionId<D>` and `Answers` from them, so a misspelled decision or option id in the logic is a compile error. Lookup tables use `satisfies Record<OptionId<…>, …>`, and switches over answers are exhaustive, so a new option without handling fails `make check`.
-- **Answers:** `src/lib/answers.ts`. Id types, `isValidAnswer`, `sanitize` for saved data.
-- **Levels:** `src/lib/levels.ts`. Levels in their generic shape, `decisionsOf(level)`, `allDecisions`.
+- **Answers:** `src/lib/answers.ts`. Id types, `normalize` (cleans typed text the same way from any input), `isValidAnswer`, `sanitize` for saved data, `answerLabel`.
+- **Levels:** `src/lib/levels.ts`. Levels in their generic shape, `decisionsOf(level)`, `allDecisions`, `choiceLevels`. Fails at load if two decisions or two notes share an id.
 - **Steps:** `src/lib/steps.ts`. The step list (start, level intros, decisions, notes, final) built from `levels`, each with a stable key.
 - **Notes:** `src/lib/notes.ts`. Loads `data/notes/*.md` and renders it to HTML.
-- **State:** `src/lib/game.svelte.ts`. Current step and answers, next/back, reset. `pick()` is the only way an answer changes and rejects values the data does not allow, so phone voting can call it later.
+- **State:** `src/lib/game.svelte.ts`. Current step and answers, next/back, reset. `pick()` is the only way an answer changes: it normalizes text and rejects values the data does not allow, so phone voting can call it later.
 - **Storage:** `src/lib/storage.ts`. localStorage read and write; never throws.
-- **Keyboard:** `src/lib/keyboard.ts`. Maps keys to next, back, pick N.
-- **Preview:** `src/lib/preview/`. `tokens.ts` (token and line types, helpers), `syntax.ts` (spelling of blocks, declarations, types, endings per answer), `battle.ts` (the example program). Each token is tagged with the decisions that shape it; `CodePreview` colors and highlights them. The language is invented, so no existing highlighter knows it.
+- **Keyboard:** `src/lib/keyboard.ts`. Maps keys to next, back, pick N. Ignores held keys and keys pressed while an input method is composing.
+- **Preview:** `src/lib/preview/`. `tokens.ts` (token and line types, helpers, line width, which tokens a decision shapes), `syntax.ts` (spelling of blocks, declarations, types, endings per answer), `battle.ts` (the example program). Each token is tagged with the decisions that shape it; `CodePreview` colors and highlights them. The language is invented, so no existing highlighter knows it.
 - **Components** in `src/components/`: `TitleBar`, `StatusBar`, `StartScreen`, `LevelIntro`, `Editor`, `EditorTab`, `CodePreview`, `NoteView`, `SidePanel`, `CharacterPanel`, `DecisionStep`, `OptionCard`, `TextField`, `MascotPicker`, `FinalBuild`. `App.svelte` only lays them out.
 - Imports go one way: `components` → `lib` → `data`.
 

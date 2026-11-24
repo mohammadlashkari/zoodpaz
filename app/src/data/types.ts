@@ -23,6 +23,8 @@ export type TextDecision = {
   title: string
   // Shown before the input, e.g. "." for a file extension
   prefix?: string
+  // Longest answer in characters (default 20)
+  maxLength?: number
   // When set, the answer must be one of these (e.g. mascot emoji), picked from a grid
   suggestions?: readonly string[]
 }

@@ -23,6 +23,8 @@ function actionFor(key: string, typing: boolean): Action | undefined {
 
 export function handleKey(event: KeyboardEvent) {
   if (event.ctrlKey || event.metaKey || event.altKey) return
+  // Enter while an input method is composing (e.g. typing Persian or Chinese) confirms the text, not the step
+  if (event.isComposing) return
   // Holding a key must not fast-forward through the talk
   if (event.repeat) return
   const input = event.target instanceof HTMLInputElement ? event.target : undefined

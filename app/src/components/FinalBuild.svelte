@@ -1,18 +1,10 @@
 <script lang="ts">
   import confetti from 'canvas-confetti'
   import { onMount } from 'svelte'
-  import type { Decision } from '../data/types'
+  import { talk } from '../data/talk'
+  import { answerLabel } from '../lib/answers'
   import { game } from '../lib/game.svelte'
-  import { allLevels, decisionsOf } from '../lib/levels'
-
-  // Level 0 (name, extension, mascot) is already in the character panel
-  const sheet = allLevels.filter((level) => decisionsOf(level).some((d) => d.kind === 'choice'))
-
-  function label(decision: Decision): string | undefined {
-    const answer = game.answer(decision.id)
-    if (decision.kind === 'text') return answer
-    return decision.options.find((option) => option.id === answer)?.label
-  }
+  import { choiceLevels, decisionsOf } from '../lib/levels'
 
   onMount(() => {
     const theme = getComputedStyle(document.documentElement)
@@ -31,14 +23,15 @@
 </script>
 
 <div class="px-6 py-5">
-  <div class="text-base uppercase tracking-widest text-fg4">Final build</div>
-  <h2 class="mt-1 text-[2.25rem] font-bold leading-tight text-fg">What did we become?</h2>
+  <div class="text-base uppercase tracking-widest text-fg4">{talk.final.label}</div>
+  <h2 class="mt-1 text-[2.25rem] font-bold leading-tight text-fg">{talk.final.title}</h2>
 
-  {#each sheet as level (level.id)}
+  <!-- Level 0 (name, extension, mascot) is already in the character panel -->
+  {#each choiceLevels as level (level.id)}
     <h3 class="mt-4 text-base uppercase tracking-widest text-yellow">Level {level.id} · {level.title}</h3>
     <dl class="mt-1 text-lg">
       {#each decisionsOf(level) as decision (decision.id)}
-        {@const answer = label(decision)}
+        {@const answer = answerLabel(decision, game.answer(decision.id))}
         <div class="flex items-baseline gap-2">
           <dt class="text-fg4">{decision.title}</dt>
           <span class="flex-1 border-b-2 border-dotted border-bg2"></span>

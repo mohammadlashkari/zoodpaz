@@ -1,5 +1,6 @@
 // Every screen of the talk, in order.
 
+import { talk } from '../data/talk'
 import type { Decision, Level, Note } from '../data/types'
 import { allLevels } from './levels'
 
@@ -35,12 +36,12 @@ export function stepIndex(key: unknown): number {
 export function stageOf(step: Step): { label: string; title: string } {
   switch (step.kind) {
     case 'start':
-      return { label: 'START', title: 'zoodpaz' }
+      return { label: 'Start', title: talk.title }
     case 'final':
-      return { label: 'FINAL BUILD', title: 'What did we become?' }
+      return talk.final
     case 'intro':
     case 'decision':
     case 'note':
-      return { label: `LEVEL ${step.level.id}`, title: step.level.title }
+      return { label: `Level ${step.level.id}`, title: step.level.title }
   }
 }

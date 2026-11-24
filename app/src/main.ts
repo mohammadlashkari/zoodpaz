@@ -4,8 +4,6 @@ import '@fontsource-variable/jetbrains-mono/wght-italic.css'
 import './app.css'
 import App from './App.svelte'
 
-const app = mount(App, {
+mount(App, {
   target: document.getElementById('app')!,
 })
-
-export default app
