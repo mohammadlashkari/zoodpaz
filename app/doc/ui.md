@@ -64,7 +64,7 @@ The screen looks like a code editor window:
   - `→`, `PageDown`, `Space`, `Enter`: next
   - `←`, `PageUp`: back
   - `1`–`9`: pick option N (or mascot N)
-  - While typing in an input, only `Enter` / `PageDown` (next), `PageUp` (back) and `Esc` (leave the input) work.
+  - While typing in an input: `Enter` / `PageDown` (next), `PageUp` (back), `Esc` (leave the input). `→` with the text cursor at the end goes next and `←` at the start goes back, so a clicker that sends arrows works; elsewhere the arrows move the cursor.
 - Name and extension inputs take focus on their step, so the presenter can type right away.
 - Reset button for rehearsals, with a confirm.
 
