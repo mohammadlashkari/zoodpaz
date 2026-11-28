@@ -11,7 +11,7 @@ export const level0 = {
       kind: 'text',
       id: 'mascot',
       title: 'Mascot',
-      suggestions: ['🐙', '🦊', '🦉', '🐢', '🦖', '🦥', '🐸', '🦔', '🐟', '🦆', '🐐', '🪿'],
+      allowed: ['🐙', '🦊', '🦉', '🐢', '🦖', '🦥', '🐸', '🦔', '🐟', '🦆', '🐐', '🪿'],
     },
   ],
 } as const satisfies Level

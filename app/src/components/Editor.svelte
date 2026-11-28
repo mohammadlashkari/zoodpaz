@@ -3,6 +3,7 @@
   import { preview } from '../lib/preview'
   import CodePreview from './CodePreview.svelte'
   import EditorTab from './EditorTab.svelte'
+  import FinalBuild from './FinalBuild.svelte'
   import NoteView from './NoteView.svelte'
 
   const step = $derived(game.current)
@@ -27,6 +28,8 @@
   <div class="min-h-0 flex-1 overflow-hidden">
     {#if note}
       <NoteView id={note.id} />
+    {:else if step.kind === 'final'}
+      <FinalBuild {lines} />
     {:else}
       <CodePreview {lines} {active} />
     {/if}

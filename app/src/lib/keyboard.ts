@@ -50,5 +50,6 @@ export function handleKey(event: KeyboardEvent) {
 
   if (action === 'next') game.next()
   else if (action === 'back') game.back()
-  else if (typeof action === 'object') game.pickNth(action.pick)
+  else if (action === 'leave-input') return // blurring the input above is all it takes
+  else game.pickNth(action.pick)
 }

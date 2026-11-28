@@ -31,7 +31,7 @@
           />
         {/each}
       </div>
-    {:else if decision.suggestions}
+    {:else if decision.allowed}
       <MascotPicker {decision} />
     {:else}
       <TextField {decision} />

@@ -1,43 +1,23 @@
 <script lang="ts">
-  import confetti from 'canvas-confetti'
-  import { onMount } from 'svelte'
-  import { talk } from '../data/talk'
-  import { answerLabel } from '../lib/answers'
+  import { fly } from 'svelte/transition'
   import { game } from '../lib/game.svelte'
-  import { choiceLevels, decisionsOf } from '../lib/levels'
+  import type { Line } from '../lib/preview'
+  import CodePreview from './CodePreview.svelte'
 
-  onMount(() => {
-    const theme = getComputedStyle(document.documentElement)
-    const colors = ['yellow', 'green', 'aqua', 'blue', 'orange', 'red', 'purple'].map((name) =>
-      theme.getPropertyValue(`--color-${name}`).trim(),
-    )
-    const fire = (x: number) =>
-      confetti({ particleCount: 120, spread: 80, startVelocity: 55, origin: { x, y: 0.8 }, colors, disableForReducedMotion: true })
-    fire(0.5)
-    const timers = [setTimeout(() => fire(0.2), 300), setTimeout(() => fire(0.8), 550)]
-    return () => {
-      timers.forEach(clearTimeout)
-      confetti.reset()
-    }
-  })
+  // The finished program; every choice the room made is visible in it
+  let { lines }: { lines: Line[] } = $props()
 </script>
 
-<div class="px-6 py-5">
-  <div class="text-base uppercase tracking-widest text-fg4">{talk.final.label}</div>
-  <h2 class="mt-1 text-[2.25rem] font-bold leading-tight text-fg">{talk.final.title}</h2>
-
-  <!-- Level 0 (name, extension, mascot) is already in the character panel -->
-  {#each choiceLevels as level (level.id)}
-    <h3 class="mt-4 text-base uppercase tracking-widest text-yellow">Level {level.id} · {level.title}</h3>
-    <dl class="mt-1 text-lg">
-      {#each decisionsOf(level) as decision (decision.id)}
-        {@const answer = answerLabel(decision, game.answer(decision.id))}
-        <div class="flex items-baseline gap-2">
-          <dt class="text-fg4">{decision.title}</dt>
-          <span class="flex-1 border-b-2 border-dotted border-bg2"></span>
-          <dd class={answer ? 'text-orange' : 'text-bg3'}>{answer ?? '—'}</dd>
-        </div>
-      {/each}
-    </dl>
-  {/each}
+<div class="flex h-full flex-col">
+  <!-- Left edge lines up with the code text, after the line-number gutter -->
+  <header class="flex items-center gap-6 pb-2 pl-[5.25rem] pt-10" in:fly={{ y: 20, duration: 400 }}>
+    <span class="text-[4.5rem] leading-none {game.answers.mascot ? '' : 'text-bg3'}">{game.answers.mascot || '?'}</span>
+    <div>
+      <h1 class="text-[3.5rem] font-extrabold leading-none text-yellow">{game.answers.name || 'unnamed'}</h1>
+      <p class="mt-2 text-2xl text-aqua">.{game.answers.extension || '???'}</p>
+    </div>
+  </header>
+  <div class="min-h-0 flex-1">
+    <CodePreview {lines} />
+  </div>
 </div>

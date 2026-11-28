@@ -16,7 +16,8 @@
       <img src={logo} alt="" class="h-[11rem]" />
       {talk.title}
     </h1>
-    <p class="mt-16 text-2xl text-fg4">
+    <p class="mt-16 text-2xl text-fg3">by {talk.author}</p>
+    <p class="mt-3 text-2xl text-fg4">
       source:
       <a href={talk.source} target="_blank" rel="noreferrer" class="text-aqua hover:underline">
         {talk.source.replace(/^https:\/\//, '')}

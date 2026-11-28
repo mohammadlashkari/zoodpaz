@@ -8,7 +8,7 @@
 </script>
 
 <div class="grid grid-cols-6 gap-2">
-  {#each decision.suggestions ?? [] as emoji, i (emoji)}
+  {#each decision.allowed ?? [] as emoji, i (emoji)}
     <button
       type="button"
       class="tile relative flex aspect-square items-center justify-center rounded border-2 text-[2.6rem]"

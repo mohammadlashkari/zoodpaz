@@ -9,7 +9,7 @@ class Game {
   answers = $state<Answers>({})
 
   current: Step = $derived(steps[this.step])
-  // 0 on the start screen, 1 on the final build
+  // 0 on the start screen, 1 on the closing screen
   progress = $derived(this.step / (steps.length - 1))
   // The example program's file, named with the extension the room picked
   fileName = $derived(this.answers.extension ? `battle.${this.answers.extension}` : 'untitled')
@@ -56,12 +56,12 @@ class Game {
     this.#save()
   }
 
-  // Option or suggestion N (from 1) of the decision on screen
+  // Option or allowed answer N (from 1) of the decision on screen
   pickNth(n: number) {
     const step = this.current
     if (step.kind !== 'decision') return
     const { decision } = step
-    const value = decision.kind === 'choice' ? decision.options[n - 1]?.id : decision.suggestions?.[n - 1]
+    const value = decision.kind === 'choice' ? decision.options[n - 1]?.id : decision.allowed?.[n - 1]
     if (value) this.pick(decision.id, value)
   }
 

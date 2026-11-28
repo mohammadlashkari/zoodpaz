@@ -46,7 +46,7 @@ export function isValidAnswer(decisionId: string, value: unknown): value is stri
     case 'choice':
       return decision.options.some((option) => option.id === value)
     case 'text':
-      return !decision.suggestions || decision.suggestions.includes(value)
+      return !decision.allowed || decision.allowed.includes(value)
   }
 }
 
@@ -60,10 +60,4 @@ export function sanitize(raw: unknown): Answers {
     }
   }
   return answers as Answers
-}
-
-// What to show for an answer: the option label for a choice, the text itself otherwise
-export function answerLabel(decision: Decision, answer: string | undefined): string | undefined {
-  if (answer === undefined || decision.kind === 'text') return answer
-  return decision.options.find((option) => option.id === answer)?.label
 }

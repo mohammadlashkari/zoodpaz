@@ -26,7 +26,7 @@ export type TextDecision = {
   // Longest answer in characters (default 20)
   maxLength?: number
   // When set, the answer must be one of these (e.g. mascot emoji), picked from a grid
-  suggestions?: readonly string[]
+  allowed?: readonly string[]
 }
 
 export type Decision = ChoiceDecision | TextDecision

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Editor from './components/Editor.svelte'
+  import EndScreen from './components/EndScreen.svelte'
   import LevelIntro from './components/LevelIntro.svelte'
   import SidePanel from './components/SidePanel.svelte'
   import StartScreen from './components/StartScreen.svelte'
@@ -19,10 +20,12 @@
   <main class="relative flex min-h-0 flex-1">
     {#if step.kind === 'start'}
       <StartScreen />
+    {:else if step.kind === 'end'}
+      <EndScreen />
     {:else}
       <Editor />
-      <!-- Notes take the full width: nothing distracts from the explanation -->
-      {#if step.kind !== 'note'}
+      <!-- Notes and the final build take the full width: nothing distracts from them -->
+      {#if step.kind !== 'note' && step.kind !== 'final'}
         <SidePanel {step} />
       {/if}
       {#if step.kind === 'intro'}

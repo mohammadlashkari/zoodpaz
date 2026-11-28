@@ -11,11 +11,6 @@ export function decisionsOf(level: Level): Decision[] {
 
 export const allDecisions: readonly Decision[] = allLevels.flatMap(decisionsOf)
 
-// Levels with something to vote on (Level 0 only has text answers)
-export const choiceLevels: readonly Level[] = allLevels.filter((level) =>
-  decisionsOf(level).some((decision) => decision.kind === 'choice'),
-)
-
 // Ids key answers, saved progress and note files, so a duplicate would silently overwrite another
 function assertUnique(what: string, ids: string[]) {
   const seen = new Set<string>()

@@ -3,7 +3,6 @@
   import type { Step } from '../lib/steps'
   import CharacterPanel from './CharacterPanel.svelte'
   import DecisionStep from './DecisionStep.svelte'
-  import FinalBuild from './FinalBuild.svelte'
 
   let { step }: { step: Step } = $props()
 </script>
@@ -15,8 +14,6 @@
       <div in:fly={{ x: 40, duration: 250 }}>
         {#if step.kind === 'decision'}
           <DecisionStep level={step.level} decision={step.decision} />
-        {:else if step.kind === 'final'}
-          <FinalBuild />
         {/if}
       </div>
     {/key}

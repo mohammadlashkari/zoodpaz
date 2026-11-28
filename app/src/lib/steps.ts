@@ -10,6 +10,7 @@ export type Step =
   | { kind: 'decision'; key: string; level: Level; decision: Decision }
   | { kind: 'note'; key: string; level: Level; note: Note }
   | { kind: 'final'; key: string }
+  | { kind: 'end'; key: string }
 
 // Keys are stable across data changes, unlike positions, so saved progress survives edits
 export const steps: readonly Step[] = [
@@ -24,6 +25,7 @@ export const steps: readonly Step[] = [
     ),
   ]),
   { kind: 'final', key: 'final' },
+  { kind: 'end', key: 'end' },
 ]
 
 // Position of the step with this key, or the start screen
@@ -39,6 +41,8 @@ export function stageOf(step: Step): { label: string; title: string } {
       return { label: 'Start', title: talk.title }
     case 'final':
       return talk.final
+    case 'end':
+      return { label: talk.closing.label, title: talk.title }
     case 'intro':
     case 'decision':
     case 'note':
