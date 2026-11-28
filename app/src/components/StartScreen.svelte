@@ -1,8 +1,6 @@
 <script lang="ts">
+  import logo from '../assets/logo.svg'
   import { talk } from '../data/talk'
-
-  // Works under any deploy path, unlike a bare "/logo.svg"
-  const logo = `${import.meta.env.BASE_URL}logo.svg`
 </script>
 
 <div class="flex flex-1 flex-col items-center justify-center bg-bg0">

@@ -1,6 +1,6 @@
 # Static or dynamic?
 
-![Red pill or blue pill](notes/pills.svg)
+![Red pill or blue pill](pills.svg)
 
 - **Static**: types are checked before the program runs. A variable keeps its type.
 - **Dynamic**: types are checked while it runs. A variable can hold any type.

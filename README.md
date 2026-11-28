@@ -14,7 +14,7 @@ Needs Node.js 22.12 or newer.
 
 ```sh
 make dev      # start the app
-make build    # static build in app/dist, runs offline
+make build    # one file, app/dist/index.html: open it anywhere, offline
 make check    # type-check
 make help     # all targets
 ```

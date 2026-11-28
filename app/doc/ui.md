@@ -84,7 +84,7 @@ Some topics need more explanation than an option card. A note is its own step: t
 
 - Placed in a level's `items` list as `{ kind: 'note', id: 'typing' }`; its position decides whether it comes before or after a vote.
 - Text in `src/data/notes/<id>.md`, markdown: headings, paragraphs, lists, code blocks, images. Rendered with `marked`, bundled at build time, styled in Gruvbox.
-- Pictures in `public/notes/`, referenced as `notes/pills.svg` (resolved against the app's base path). A picture alone on its line floats right and the text wraps beside it.
+- Pictures next to the markdown in `src/data/notes/`, referenced by file name: `![Pills](pills.svg)`. Inlined into the build. A picture alone on its line floats right and the text wraps beside it.
 - Speaker-only notes stay in `idea.md` and are not shown.
 - The current notes (`go-for`, `typing`) are placeholders.
 
@@ -106,7 +106,7 @@ The example program is a monster battle: `battle(hero, monsters)` loops over the
 - Readable from the back of a room on a projector: everything is sized in `rem`, and the root font size scales with the window like a slide (about 21px at 1920×1080).
 - Small animations on pick (Svelte transitions, CSS keyframes).
 - Nothing blinks. No instruction text such as "press start" or "press → to begin": moving on is obvious.
-- Logo: a pressure cooker (ZoodPaz, زودپز, means pressure cooker) in Gruvbox colors, `public/logo.svg`. It is also the favicon.
+- Logo: a pressure cooker (ZoodPaz, زودپز, means pressure cooker) in Gruvbox colors, `src/assets/logo.svg`. It is also the tab icon.
 - No decorative chrome: no window buttons, no XP bar graphic.
 - Tailwind for layout; Svelte `<style>` blocks for highlights and keyframes.
 

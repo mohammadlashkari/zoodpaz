@@ -4,7 +4,7 @@ How the presentation app is built. What it does and why: [ui.md](ui.md).
 
 ## Stack
 
-Static site that runs offline. No backend.
+Static site that runs offline. No backend. `make build` writes one self-contained file, `app/dist/index.html` (`vite-plugin-singlefile`): code, styles, fonts and pictures inlined, so it opens by double-click from a USB stick, without a server. Keep assets imported from `src/`, not in a `public/` folder, so they get inlined too.
 
 | Part | Choice |
 |---|---|
@@ -24,16 +24,16 @@ Keep TypeScript on 6.x: svelte-check does not support TypeScript 7 yet.
 ```
 app/
 ├── doc/                  project docs
-├── public/               static files served as-is (logo.svg, also the favicon; notes/ pictures)
 └── src/
-    ├── main.ts           entry, mounts App
+    ├── main.ts           entry, sets the tab icon, mounts App
+    ├── assets/           logo.svg (start screen and tab icon)
     ├── App.svelte        root component
     ├── app.css           Tailwind import and theme
     ├── data/             talk content, no logic
     │   ├── types.ts      Level, Decision, Note, Option types
     │   ├── talk.ts       start, final and closing screen text, author, source link
     │   ├── levels/       one file per level, index.ts lists them in order
-    │   └── notes/        one markdown file per note
+    │   └── notes/        one markdown file per note, and its pictures
     ├── lib/              logic, no UI
     │   ├── answers.ts        typed ids from the data, answer validation
     │   ├── levels.ts         levels in generic shape, decisions per level

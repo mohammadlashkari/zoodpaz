@@ -14,7 +14,7 @@ install: $(APP)/node_modules ## Install exact versions from the lockfile
 dev: $(APP)/node_modules ## Start the dev server
 	cd $(APP) && npm run dev
 
-build: $(APP)/node_modules ## Static build into app/dist
+build: $(APP)/node_modules ## Single-file build: app/dist/index.html
 	cd $(APP) && npm run build
 
 preview: build ## Serve the build
